@@ -38,11 +38,13 @@ export const translations = {
         projects: {
             sectionLabel: "02 / PROJECTS",
             title: "Selected projects.",
+            allProjects: "View all projects",
             spendlog: {
                 category: "Personal Finance Application",
                 description:
                     "A personal finance tracking application focused on managing expenses and understanding financial activity.",
                 link: "View on GitHub",
+                caseLink: "Explore case study",
             },
         },
 
@@ -134,11 +136,13 @@ export const translations = {
         projects: {
             sectionLabel: "02 / ПРОЕКТЫ",
             title: "Избранные проекты.",
+            allProjects: "Все проекты",
             spendlog: {
                 category: "Приложение для учёта финансов",
                 description:
                     "Приложение для учёта личных финансов, управления расходами и анализа финансовой активности.",
                 link: "Открыть на GitHub",
+                caseLink: "Подробнее о проекте",
             },
         },
 
