@@ -1,0 +1,63 @@
+---
+interface Props {
+    content: {
+        sectionLabel: string;
+        title: string;
+        spendlog: {
+            category: string;
+            description: string;
+            link: string;
+        };
+    };
+}
+
+const { content } = Astro.props;
+
+const project = {
+    name: "Spendlog",
+    technologies: ["Python", "FastAPI", "PostgreSQL", "Docker"],
+    github: "https://github.com/lenyadev/spendlog",
+};
+---
+
+<section class="projects container" id="projects">
+    <div class="section-label">
+        <span>{content.sectionLabel}</span>
+    </div>
+
+    <div class="projects-content">
+        <h2>{content.title}</h2>
+
+        <div class="project-list">
+            <article class="project-card">
+                <div class="project-header">
+                    <div>
+                        <span class="project-category">
+                            {content.spendlog.category}
+                        </span>
+
+                        <h3>{project.name}</h3>
+                    </div>
+
+                    <a
+                        class="project-link"
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${content.spendlog.link}: ${project.name}`}
+                    >
+                        {content.spendlog.link}
+                    </a>
+                </div>
+
+                <p>{content.spendlog.description}</p>
+
+                <div class="project-technologies">
+                    {project.technologies.map((technology) => (
+                        <span>{technology}</span>
+                    ))}
+                </div>
+            </article>
+        </div>
+    </div>
+</section>

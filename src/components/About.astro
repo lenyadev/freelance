@@ -1,0 +1,39 @@
+---
+interface Props {
+    content: {
+        sectionLabel: string;
+        title: string;
+        paragraphs: readonly string[];
+        focusLabel: string;
+        focus: readonly string[];
+    };
+}
+
+const { content } = Astro.props;
+---
+
+<section class="about container" id="about">
+    <div class="section-label">
+        <span>{content.sectionLabel}</span>
+    </div>
+
+    <div class="about-content">
+        <h2>{content.title}</h2>
+
+        <div class="about-text">
+            {content.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+            ))}
+        </div>
+
+        <div class="about-focus">
+            <span class="focus-label">{content.focusLabel}</span>
+
+            <div class="focus-list">
+                {content.focus.map((item) => (
+                    <span>{item}</span>
+                ))}
+            </div>
+        </div>
+    </div>
+</section>

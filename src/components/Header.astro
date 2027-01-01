@@ -1,0 +1,53 @@
+---
+import type { Locale } from "../i18n/translations";
+
+interface Props {
+    lang: Locale;
+    navigation: {
+        about: string;
+        projects: string;
+        services: string;
+        contact: string;
+    };
+}
+
+const { lang, navigation } = Astro.props;
+
+const links = [
+    { label: navigation.about, href: "#about" },
+    { label: navigation.projects, href: "#projects" },
+    { label: navigation.services, href: "#services" },
+    { label: navigation.contact, href: "#contact" },
+];
+
+const languageLinks = {
+    en: "/",
+    ru: "/ru/",
+};
+---
+
+<header class="header">
+    <nav class="navigation">
+        <a class="logo" href={languageLinks[lang]} aria-label="Home">
+            LM.
+        </a>
+
+        <div class="navigation-links">
+            {links.map((item) => (
+                <a href={item.href}>{item.label}</a>
+            ))}
+        </div>
+
+        <div class="language-switch">
+            <a href="/" aria-current={lang === "en" ? "page" : undefined}>
+                EN
+            </a>
+
+            <span>/</span>
+
+            <a href="/ru/" aria-current={lang === "ru" ? "page" : undefined}>
+                RU
+            </a>
+        </div>
+    </nav>
+</header>

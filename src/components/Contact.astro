@@ -1,0 +1,61 @@
+---
+interface Props {
+    content: {
+        sectionLabel: string;
+        eyebrow: string;
+        title: string;
+        description: string;
+    };
+}
+
+const { content } = Astro.props;
+
+const contacts = [
+    {
+        label: "GitHub",
+        value: "github.com/lenyadev",
+        href: "https://github.com/lenyadev",
+    },
+    {
+        label: "Telegram",
+        value: "@lenyadev4",
+        href: "https://t.me/lenyadev4",
+    },
+    {
+        label: "Email",
+        value: "lenyamenshov@gmail.com",
+        href: "mailto:lenyamenshov@gmail.com",
+    },
+];
+---
+
+<section class="contact container" id="contact">
+    <div class="section-label">
+        <span>{content.sectionLabel}</span>
+    </div>
+
+    <div class="contact-content">
+        <span class="contact-eyebrow">{content.eyebrow}</span>
+
+        <h2>{content.title}</h2>
+
+        <p>{content.description}</p>
+
+        <div class="contact-list">
+            {contacts.map((contact) => (
+                <a
+                    href={contact.href}
+                    target={contact.label === "Email" ? undefined : "_blank"}
+                    rel={
+                        contact.label === "Email"
+                            ? undefined
+                            : "noopener noreferrer"
+                    }
+                >
+                    <span>{contact.label}</span>
+                    <span>{contact.value}</span>
+                </a>
+            ))}
+        </div>
+    </div>
+</section>

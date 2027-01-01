@@ -1,0 +1,16 @@
+---
+interface Props {
+    content: {
+        builtWith: string;
+    };
+}
+
+const { content } = Astro.props;
+---
+
+<footer class="footer">
+    <div class="container footer-content">
+        <span>© {new Date().getFullYear()} Leonid Menshov</span>
+        <span>{content.builtWith}</span>
+    </div>
+</footer>

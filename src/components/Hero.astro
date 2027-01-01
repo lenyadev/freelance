@@ -1,0 +1,57 @@
+---
+import ArrowUpRight from "../assets/icons/ArrowUpRight.astro";
+
+interface Props {
+    content: {
+        eyebrow: string;
+        firstName: string;
+        lastName: string;
+        title: string;
+        description: string;
+        projectsButton: string;
+        contactButton: string;
+        technologiesLabel: string;
+    };
+}
+
+const { content } = Astro.props;
+
+const technologies = ["Python", "FastAPI", "PostgreSQL", "Docker", "Linux"];
+---
+
+<section class="hero container" id="home">
+    <div class="hero-content">
+        <span class="hero-eyebrow">{content.eyebrow}</span>
+
+        <h1>
+            {content.firstName}
+            <br />
+            <span>{content.lastName}</span>
+        </h1>
+
+        <h2>{content.title}</h2>
+
+        <p class="hero-description">{content.description}</p>
+
+        <div class="hero-actions">
+            <a class="button button-primary" href="#projects">
+                {content.projectsButton}
+                <ArrowUpRight size={16} />
+            </a>
+
+            <a class="button button-secondary" href="#contact">
+                {content.contactButton}
+            </a>
+        </div>
+
+        <div class="hero-stack">
+            <span>{content.technologiesLabel}</span>
+
+            <div class="technology-list">
+                {technologies.map((technology) => (
+                    <span>{technology}</span>
+                ))}
+            </div>
+        </div>
+    </div>
+</section>

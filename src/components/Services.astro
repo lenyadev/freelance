@@ -1,0 +1,47 @@
+---
+interface Props {
+    content: {
+        sectionLabel: string;
+        title: string;
+        intro: string;
+        items: readonly {
+            number: string;
+            title: string;
+            description: string;
+            tags: readonly string[];
+        }[];
+    };
+}
+
+const { content } = Astro.props;
+---
+
+<section class="services container" id="services">
+    <div class="section-label">
+        <span>{content.sectionLabel}</span>
+    </div>
+
+    <div class="services-content">
+        <h2>{content.title}</h2>
+
+        <p class="services-intro">{content.intro}</p>
+
+        <div class="services-grid">
+            {content.items.map((service) => (
+                <article class="service-card">
+                    <span class="service-number">{service.number}</span>
+
+                    <h3>{service.title}</h3>
+
+                    <p>{service.description}</p>
+
+                    <div class="service-tags">
+                        {service.tags.map((tag) => (
+                            <span>{tag}</span>
+                        ))}
+                    </div>
+                </article>
+            ))}
+        </div>
+    </div>
+</section>
