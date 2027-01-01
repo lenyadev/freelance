@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.5.8"
+    "astro": "^7.5.8",
+    "mermaid": "^13.0.0"
   }
 }
