@@ -1,0 +1,53 @@
+---
+interface Props {
+    id?: string;
+    title: string;
+    description?: string;
+}
+
+const { id, title, description } = Astro.props;
+---
+
+<section class="project-section" id={id}>
+    <div class="section-heading">
+        <h2>{title}</h2>
+        {description && <p>{description}</p>}
+    </div>
+
+    <div class="section-content">
+        <slot />
+    </div>
+</section>
+
+<style>
+    .project-section {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 48px;
+        padding: 80px 0;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .section-heading h2 {
+        margin: 0;
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        letter-spacing: -0.04em;
+    }
+
+    .section-heading p {
+        color: var(--text-secondary);
+        line-height: 1.7;
+    }
+
+    .section-content {
+        min-width: 0;
+    }
+
+    @media (max-width: 700px) {
+        .project-section {
+            grid-template-columns: 1fr;
+            gap: 24px;
+            padding: 56px 0;
+        }
+    }
+</style>

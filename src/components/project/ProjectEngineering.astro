@@ -1,0 +1,93 @@
+---
+interface EngineeringItem {
+    title: string;
+    description: string;
+}
+
+interface Props {
+    title: string;
+    items: readonly EngineeringItem[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<section class="engineering" id="engineering">
+    <h2>{title}</h2>
+
+    <div class="engineering-grid">
+        {items.map((item, index) => (
+            <article class="engineering-card">
+                <span class="engineering-number number-label">
+                    {String(index + 1).padStart(2, "0")}
+                </span>
+
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+            </article>
+        ))}
+    </div>
+</section>
+
+<style>
+    .engineering {
+        padding: 80px 0;
+        border-top: 1px solid var(--border-color);
+    }
+
+    h2 {
+        margin: 0 0 40px;
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        letter-spacing: -0.04em;
+    }
+
+    .engineering-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .engineering-card {
+        min-width: 0;
+        padding: 32px;
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        background: var(--surface-color);
+    }
+
+    .engineering-number {
+        display: block;
+        margin-bottom: 28px;
+        color: var(--text-secondary);
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 0.85rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    h3 {
+        margin: 0 0 12px;
+        font-size: 1.2rem;
+        line-height: 1.35;
+    }
+
+    .engineering-card p {
+        margin: 0;
+        color: var(--text-secondary);
+        line-height: 1.7;
+    }
+
+    @media (max-width: 700px) {
+        .engineering {
+            padding: 56px 0;
+        }
+
+        .engineering-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .engineering-card {
+            padding: 24px;
+        }
+    }
+</style>

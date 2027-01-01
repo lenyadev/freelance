@@ -1,0 +1,106 @@
+---
+interface GalleryImage {
+    src: string;
+    alt: string;
+    caption: string;
+}
+
+interface Props {
+    title: string;
+    images: readonly GalleryImage[];
+}
+
+const { title, images } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<section class="gallery" id="gallery">
+    <h2>{title}</h2>
+
+    <div class="gallery-grid">
+        {images.map((image, index) => (
+            <figure class="gallery-item">
+                <div class="image-wrapper">
+                    <img
+                        src={`${baseUrl}/${image.src}`}
+                        alt={image.alt}
+                        loading="lazy"
+                    />
+                </div>
+
+                <figcaption>
+                    <span class="gallery-number number-label">
+                        {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{image.caption}</span>
+                </figcaption>
+            </figure>
+        ))}
+    </div>
+</section>
+
+<style>
+    .gallery {
+        padding: 80px 0;
+        border-top: 1px solid var(--border-color);
+    }
+
+    h2 {
+        margin: 0 0 40px;
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        letter-spacing: -0.04em;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px 24px;
+    }
+
+    .gallery-item {
+        min-width: 0;
+        margin: 0;
+    }
+
+    .image-wrapper {
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        background: var(--surface-color);
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: transform 250ms ease;
+    }
+
+    .gallery-item:hover img {
+        transform: scale(1.015);
+    }
+
+    figcaption {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 14px;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+
+    .gallery-number {
+        flex-shrink: 0;
+    }
+
+    @media (max-width: 650px) {
+        .gallery {
+            padding: 56px 0;
+        }
+
+        .gallery-grid {
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+    }
+</style>

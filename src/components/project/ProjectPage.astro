@@ -1,0 +1,119 @@
+---
+import ProjectLayout from "@layouts/ProjectLayout.astro";
+import ProjectHero from "./ProjectHero.astro";
+import ProjectSection from "./ProjectSection.astro";
+import ProjectFeatures from "./ProjectFeatures.astro";
+import ProjectEngineering from "./ProjectEngineering.astro";
+import ProjectTechStack from "./ProjectTechStack.astro";
+import ProjectGallery from "./ProjectGallery.astro";
+import ProjectFooter from "./ProjectFooter.astro";
+import MermaidDiagram from "./MermaidDiagram.astro";
+import ProjectNavigation from "./ProjectNavigation.astro";
+import type { Project } from "@data/projects/types";
+
+interface Props {
+    project: Project;
+    lang: "en" | "ru";
+}
+
+const { project: projectContent, lang } = Astro.props;
+const project = projectContent[lang];
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
+const backUrl =
+    lang === "en" ? `${baseUrl}/projects/` : `${baseUrl}/ru/projects/`;
+const backLabel = lang === "en" ? "Back to projects" : "К списку проектов";
+---
+
+<ProjectLayout
+    title={`${project.title} — Leonid Menshov`}
+    description={project.description}
+    lang={lang}
+>
+    <main class="project-page">
+        <ProjectHero
+            title={project.title}
+            subtitle={project.subtitle}
+            description={project.description}
+            githubUrl={project.links.github}
+            backUrl={backUrl}
+            backLabel={backLabel}
+        />
+        <ProjectNavigation
+            items={[
+                {
+                    label: lang === "en" ? "Overview" : "Обзор",
+                    href: "#overview",
+                },
+                {
+                    label: lang === "en" ? "Features" : "Возможности",
+                    href: "#features",
+                },
+                {
+                    label: lang === "en" ? "Architecture" : "Архитектура",
+                    href: "#architecture",
+                },
+                {
+                    label: lang === "en" ? "Engineering" : "Решения",
+                    href: "#engineering",
+                },
+                {
+                    label: "Stack",
+                    href: "#tech-stack",
+                },
+                {
+                    label: lang === "en" ? "Gallery" : "Галерея",
+                    href: "#gallery",
+                },
+            ]}
+        />
+        <ProjectSection id="overview" title={project.overview.title}>
+            <p class="overview-description">{project.overview.description}</p>
+        </ProjectSection>
+
+        <ProjectFeatures
+            title={lang === "en" ? "Key features" : "Основные возможности"}
+            features={project.features}
+        />
+        <ProjectSection
+            id="architecture"
+            title={project.architecture.title}
+            description={project.architecture.description}
+        >
+            <MermaidDiagram chart={project.architecture.chart} />
+        </ProjectSection>
+        <ProjectEngineering
+            title={project.engineering.title}
+            items={project.engineering.items}
+        />
+        <ProjectTechStack
+            title={project.techStack.title}
+            groups={project.techStack.groups}
+        />
+        <ProjectGallery
+            title={project.gallery.title}
+            images={project.gallery.images}
+        />
+        <ProjectFooter
+            title={project.footer.title}
+            description={project.footer.description}
+            githubUrl={project.links.github}
+            githubLabel={project.footer.githubLabel}
+            backUrl={backUrl}
+            backLabel={backLabel}
+        />
+    </main>
+</ProjectLayout>
+
+<style>
+    .project-page {
+        width: min(100% - 48px, 1100px);
+        margin-inline: auto;
+    }
+    .overview-description {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 1.15rem;
+        line-height: 1.8;
+    }
+</style>

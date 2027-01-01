@@ -1,0 +1,117 @@
+---
+interface Props {
+    title: string;
+    description: string;
+    githubUrl: string;
+    githubLabel: string;
+    backUrl: string;
+    backLabel: string;
+}
+
+const { title, description, githubUrl, githubLabel, backUrl, backLabel } =
+    Astro.props;
+---
+
+<footer class="project-footer">
+    <div class="project-footer-content">
+        <p class="project-footer-eyebrow">{title}</p>
+        <h2>{description}</h2>
+
+        <a
+            class="project-github-link"
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            {githubLabel}
+            <span aria-hidden="true">↗</span>
+        </a>
+    </div>
+
+    <div class="project-footer-bottom">
+        <a href={backUrl}>
+            <span aria-hidden="true">←</span>
+            {backLabel}
+        </a>
+    </div>
+</footer>
+
+<style>
+    .project-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+        min-width: 0;
+        margin-top: 80px;
+        padding: 64px 0 32px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .project-footer-content {
+        width: 100%;
+        max-width: 700px;
+    }
+
+    .project-footer-eyebrow {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+
+    .project-footer-content h2 {
+        margin: 20px 0 28px;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        line-height: 1.1;
+        letter-spacing: -0.05em;
+        overflow-wrap: anywhere;
+    }
+
+    .project-github-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 6px;
+        color: var(--text-primary);
+        border-bottom: 1px solid var(--text-primary);
+        text-decoration: none;
+        transition:
+            color 150ms ease,
+            border-color 150ms ease;
+    }
+
+    .project-github-link:hover {
+        color: var(--accent-color);
+        border-color: var(--accent-color);
+    }
+
+    .project-footer-bottom {
+        width: 100%;
+        padding-top: 24px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .project-footer-bottom a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: color 150ms ease;
+    }
+
+    .project-footer-bottom a:hover {
+        color: var(--text-primary);
+    }
+
+    @media (max-width: 600px) {
+        .project-footer {
+            gap: 40px;
+            margin-top: 56px;
+            padding-top: 48px;
+        }
+
+        .project-footer-content h2 {
+            font-size: clamp(2rem, 9vw, 3rem);
+        }
+    }
+</style>

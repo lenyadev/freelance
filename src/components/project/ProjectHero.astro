@@ -1,0 +1,89 @@
+---
+interface Props {
+    title: string;
+    subtitle: string;
+    description: string;
+    githubUrl: string;
+    backUrl: string;
+    backLabel: string;
+}
+
+const { title, subtitle, description, githubUrl, backUrl, backLabel } =
+    Astro.props;
+---
+
+<section class="project-hero">
+    <a class="project-back" href={backUrl}>
+        ← {backLabel}
+    </a>
+
+    <div class="project-hero-content">
+        <p class="project-subtitle">{subtitle}</p>
+        <h1>{title}</h1>
+        <p class="project-description">{description}</p>
+
+        <a
+            class="project-github"
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            GitHub ↗
+        </a>
+    </div>
+</section>
+
+<style>
+    .project-hero {
+        padding: 100px 0 120px;
+    }
+
+    .project-back {
+        display: inline-block;
+        margin-bottom: 100px;
+        color: var(--text-secondary);
+        text-decoration: none;
+    }
+
+    .project-hero-content {
+        max-width: 800px;
+    }
+
+    .project-subtitle {
+        color: var(--text-secondary);
+        margin-bottom: 16px;
+    }
+
+    h1 {
+        font-size: clamp(3rem, 8vw, 6rem);
+        line-height: 1;
+        margin: 0 0 28px;
+        letter-spacing: -0.06em;
+    }
+
+    .project-description {
+        max-width: 600px;
+        color: var(--text-secondary);
+        font-size: 1.2rem;
+        line-height: 1.7;
+    }
+
+    .project-github {
+        display: inline-block;
+        margin-top: 28px;
+        color: var(--text-primary);
+        text-decoration: none;
+        border-bottom: 1px solid var(--text-primary);
+        padding-bottom: 5px;
+    }
+
+    @media (max-width: 600px) {
+        .project-hero {
+            padding: 60px 0 80px;
+        }
+
+        .project-back {
+            margin-bottom: 70px;
+        }
+    }
+</style>

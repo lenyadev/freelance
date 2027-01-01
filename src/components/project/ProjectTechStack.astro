@@ -1,0 +1,112 @@
+---
+interface StackGroup {
+    category: string;
+    technologies: readonly string[];
+}
+
+interface Props {
+    title: string;
+    groups: readonly StackGroup[];
+}
+
+const { title, groups } = Astro.props;
+---
+
+<section class="tech-stack" id="tech-stack">
+    <h2>{title}</h2>
+
+    <div class="stack-grid">
+        {groups.map((group, index) => (
+            <article class="stack-card">
+                <div class="stack-header">
+                    <span class="stack-number number-label">
+                        {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h3>{group.category}</h3>
+                </div>
+
+                <div class="technology-list">
+                    {group.technologies.map((technology) => (
+                        <span class="technology">{technology}</span>
+                    ))}
+                </div>
+            </article>
+        ))}
+    </div>
+</section>
+
+<style>
+    .tech-stack {
+        padding: 80px 0;
+        border-top: 1px solid var(--border-color);
+    }
+
+    h2 {
+        margin: 0 0 40px;
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        letter-spacing: -0.04em;
+    }
+
+    .stack-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .stack-card {
+        min-width: 0;
+        padding: 28px;
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        background: var(--surface-color);
+    }
+
+    .stack-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .stack-number {
+        color: var(--text-secondary);
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.85rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    h3 {
+        margin: 0;
+        font-size: 1.1rem;
+    }
+
+    .technology-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .technology {
+        padding: 8px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+
+    @media (max-width: 600px) {
+        .tech-stack {
+            padding: 56px 0;
+        }
+
+        .stack-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .stack-card {
+            padding: 24px;
+        }
+    }
+</style>
