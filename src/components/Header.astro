@@ -20,9 +20,11 @@ const links = [
     { label: navigation.contact, href: "#contact" },
 ];
 
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 const languageLinks = {
-    en: "/",
-    ru: "/ru/",
+    en: `${baseUrl}/`,
+    ru: `${baseUrl}/ru/`,
 };
 ---
 
@@ -39,13 +41,19 @@ const languageLinks = {
         </div>
 
         <div class="language-switch">
-            <a href="/" aria-current={lang === "en" ? "page" : undefined}>
+            <a
+                href={languageLinks.en}
+                aria-current={lang === "en" ? "page" : undefined}
+            >
                 EN
             </a>
 
             <span>/</span>
 
-            <a href="/ru/" aria-current={lang === "ru" ? "page" : undefined}>
+            <a
+                href={languageLinks.ru}
+                aria-current={lang === "ru" ? "page" : undefined}
+            >
                 RU
             </a>
         </div>
